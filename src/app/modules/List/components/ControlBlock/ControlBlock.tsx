@@ -1,3 +1,5 @@
+import './styles.css'
+
 import { Home as HomeIcon } from '@mui/icons-material'
 import { Box, IconButton, Typography } from '@mui/material'
 import React from 'react'
@@ -14,6 +16,7 @@ export const ControlBlock: React.FC = () => {
                 display: 'flex',
                 p: 1,
                 justifyContent: 'space-between',
+                position: 'relative',
             }}
         >
             <IconButton color="info" href="/">

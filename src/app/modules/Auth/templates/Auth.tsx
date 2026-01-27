@@ -1,5 +1,6 @@
 import { profileActions } from 'app/modules/Profile/slice'
 import { selectProfile } from 'app/modules/Profile/slice/selectors'
+import { rolesActions } from 'app/modules/Role'
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
@@ -45,6 +46,10 @@ export const Auth: React.FC<AuthProps> = ({ children }) => {
             }
         }
     }, [profile])
+
+    useEffect(() => {
+        dispatch(rolesActions.loadRoles())
+    }, [])
 
     return <React.Fragment>{children}</React.Fragment>
 }

@@ -76,7 +76,7 @@ export const TableTimeline: React.FC<{
 
                 let tEmin = curretnTime(reservation.end)
 
-                if (reservation.cid !== '0') {
+                if (reservation.cid && reservation.cid !== '0') {
                     const lastReservation = getLastReservation(reservation.cid)
                     if (lastReservation) {
                         tEmin = curretnTime(lastReservation.end)
@@ -91,7 +91,6 @@ export const TableTimeline: React.FC<{
                 if (reservation.status === 'active' && tEmin < cEmin) {
                     status = 'delay'
 
-                    console.log('PDDTF reservation', reservation)
                     if (!reservation.cid || reservation.cid === '0') {
                         end.hour = currentHour
                         end.minute = currentMinute
@@ -136,7 +135,7 @@ export const TableTimeline: React.FC<{
 
                 return {
                     ...reservation,
-                    crossDelay: reservation.cid && reservation.cid !== '0' ? 0 : crossDelay,
+                    crossDelay: !reservation.cid || reservation.cid === '0' ? crossDelay : 0,
                     startCrossMinutes: startCrossMinutes,
                     endCrossMinutes: endCrossMinutes,
                 } as IReservationMapping

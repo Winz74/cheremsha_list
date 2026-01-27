@@ -56,7 +56,7 @@ export const ReservationItem: React.FC<{
     }, [reservation, minWidth])
 
     const start = useMemo(() => {
-        return (curretnTime(reservation.start, 0, 12) + 30) * minWidth + 4 + dangerStart
+        return (curretnTime(reservation.start, -1, 12) + 30) * minWidth + 4 + dangerStart
     }, [reservation, dangerStart, minWidth])
 
     const end = useMemo(() => {
@@ -145,55 +145,55 @@ export const ReservationItem: React.FC<{
         return size
     }, [reservation])
 
-    const currentHookahPosition = useMemo(() => {
-        if (reservationStatus !== 'active' && reservationStatus !== 'delay') return -1
-        if (!filterHookah.length) return -1
+    // const currentHookahPosition = useMemo(() => {
+    //     if (reservationStatus !== 'active' && reservationStatus !== 'delay') return -1
+    //     if (!filterHookah.length) return -1
 
-        const hookah = filterHookah[filterHookah.length - 1]
+    //     const hookah = filterHookah[filterHookah.length - 1]
 
-        const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-        const startTime = hookahTimeHour * 60 + hookah.time.minute
+    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
+    //     const startTime = hookahTimeHour * 60 + hookah.time.minute
 
-        const tableTimeHour = reservation.start.hour > 10 ? reservation.start.hour : reservation.start.hour + 24
-        const startTableTime = tableTimeHour * 60 + reservation.start.minute
-        return (startTime - startTableTime) * minWidth
-    }, [filterHookah, reservationStatus, reservation, minWidth])
+    //     const tableTimeHour = reservation.start.hour > 10 ? reservation.start.hour : reservation.start.hour + 24
+    //     const startTableTime = tableTimeHour * 60 + reservation.start.minute
+    //     return (startTime - startTableTime) * minWidth
+    // }, [filterHookah, reservationStatus, reservation, minWidth])
 
-    const firstCoalPosition = useMemo(() => {
-        if (currentHookahPosition < 0) return -1
+    // const firstCoalPosition = useMemo(() => {
+    //     if (currentHookahPosition < 0) return -1
 
-        const hookah = filterHookah[filterHookah.length - 1]
+    //     const hookah = filterHookah[filterHookah.length - 1]
 
-        const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-        const startTime = hookahTimeHour * 60 + hookah.time.minute + 25
+    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
+    //     const startTime = hookahTimeHour * 60 + hookah.time.minute + 25
 
-        if (startTime - currentTime < -10) return -1
+    //     if (startTime - currentTime < -10) return -1
 
-        const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
-        const endTableTime = tableTimeHour * 60 + reservation.end.minute
+    //     const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
+    //     const endTableTime = tableTimeHour * 60 + reservation.end.minute
 
-        if (startTime > endTableTime) return -1
+    //     if (startTime > endTableTime) return -1
 
-        return currentHookahPosition + 25 * minWidth
-    }, [currentHookahPosition, minWidth, currentTime, filterHookah, reservation])
+    //     return currentHookahPosition + 25 * minWidth
+    // }, [currentHookahPosition, minWidth, currentTime, filterHookah, reservation])
 
-    const secondCoalPosition = useMemo(() => {
-        if (currentHookahPosition < 0) return -1
+    // const secondCoalPosition = useMemo(() => {
+    //     if (currentHookahPosition < 0) return -1
 
-        const hookah = filterHookah[filterHookah.length - 1]
+    //     const hookah = filterHookah[filterHookah.length - 1]
 
-        const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-        const startTime = hookahTimeHour * 60 + hookah.time.minute + 40
+    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
+    //     const startTime = hookahTimeHour * 60 + hookah.time.minute + 40
 
-        if (startTime - currentTime < -10) return -1
+    //     if (startTime - currentTime < -10) return -1
 
-        const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
-        const endTableTime = tableTimeHour * 60 + reservation.end.minute
+    //     const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
+    //     const endTableTime = tableTimeHour * 60 + reservation.end.minute
 
-        if (startTime > endTableTime) return -1
+    //     if (startTime > endTableTime) return -1
 
-        return currentHookahPosition + 40 * minWidth
-    }, [currentHookahPosition, minWidth, currentTime, filterHookah])
+    //     return currentHookahPosition + 40 * minWidth
+    // }, [currentHookahPosition, minWidth, currentTime, filterHookah])
 
     const currentHookahTimestamp = useMemo(() => {
         if (reservationStatus !== 'active' && reservationStatus !== 'delay') return -1
@@ -452,7 +452,7 @@ export const ReservationItem: React.FC<{
                     </Box>
                 )}
 
-            {(reservationStatus === 'active' || reservationStatus === 'delay') && (
+            {/* {(reservationStatus === 'active' || reservationStatus === 'delay') && (
                 <>
                     {firstCoalPosition > -1 && (
                         <Box
@@ -480,7 +480,7 @@ export const ReservationItem: React.FC<{
                         ></Box>
                     )}
                 </>
-            )}
+            )} */}
 
             {reservation.startCrossMinutes > 0 && (
                 <Box
@@ -533,7 +533,7 @@ export const ReservationItem: React.FC<{
                 {reservation.name}
             </Typography>
 
-            {reservation.cid !== '0' && (
+            {reservation.cid && reservation.cid !== '0' && (
                 <>
                     <Box
                         sx={{
@@ -632,7 +632,8 @@ export const ReservationItem: React.FC<{
                     ></Box>
                 )}
 
-            {reservation.cid !== '0' &&
+            {reservation.cid &&
+                reservation.cid !== '0' &&
                 tableIndex[reservation.tid] !== undefined &&
                 tableIndex[reservation.ctid] !== undefined &&
                 tableIndex[reservation.tid] > tableIndex[reservation.ctid] && (

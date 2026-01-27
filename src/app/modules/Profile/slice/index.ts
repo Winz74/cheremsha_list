@@ -29,7 +29,7 @@ const initialProfile: IUser = {
     workyear: 0,
     hobby: '',
     about: '',
-    place_id: '1',
+    place_id: '',
     first_date: '',
     rate: 0,
     phone: '',
@@ -37,6 +37,7 @@ const initialProfile: IUser = {
     blocked: false,
     favorite: false,
     createdAt: '',
+    access: [],
 }
 
 const initialState: IProfileState = {

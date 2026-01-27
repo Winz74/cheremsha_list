@@ -220,7 +220,7 @@ export const ListModalForm: React.FC = () => {
     return (
         <Modal
             open={open}
-            title={data.id ? 'Редактирование Должности' : `Добавить бронь за ${table?.name} стол`}
+            title={data.id ? `Изменить ${data.name}(${table?.name})` : `Добавить бронь за ${table?.name} стол`}
             handleClose={handleClose}
         >
             <Box

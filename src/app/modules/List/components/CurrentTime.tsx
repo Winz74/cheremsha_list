@@ -1,5 +1,8 @@
 import { Box } from '@mui/material'
+import { selectCheckAccess } from 'app/modules/Role/selectors'
 import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
+import { checkToast } from 'utils/toast'
 
 export const CurrentTime: React.FC<{ width: number; changeScroll: (value: number) => void }> = ({
     width,
@@ -9,6 +12,8 @@ export const CurrentTime: React.FC<{ width: number; changeScroll: (value: number
 
     const [currentTime, setCurrentTime] = useState(0)
     const [timer, setTimer] = useState<ReturnType<typeof setTimeout> | null>(null)
+    const checkStatickRole = useSelector(selectCheckAccess)
+    const hoodControl = checkStatickRole('hood_control')
 
     const triggerScroll = () => {
         if (timer) {
@@ -42,6 +47,9 @@ export const CurrentTime: React.FC<{ width: number; changeScroll: (value: number
 
     useEffect(() => {
         changeScroll(currentTime)
+        if (hoodControl) {
+            checkToast()
+        }
     }, [currentTime])
 
     return (
