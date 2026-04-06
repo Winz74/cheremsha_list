@@ -49,6 +49,7 @@ export const EmptyTable: React.FC<{ table: ITableFree; filter: IFilter }> = ({ t
                 },
                 date: filter.date.format('YYYY-MM-DD'),
                 items: [],
+                fon: 0,
             })
         )
     }

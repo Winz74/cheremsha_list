@@ -1,7 +1,6 @@
 import './styles.css'
 
-import { Home as HomeIcon } from '@mui/icons-material'
-import { Box, IconButton, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 import React from 'react'
 import { useSelector } from 'react-redux'
 
@@ -15,14 +14,10 @@ export const ControlBlock: React.FC = () => {
             sx={{
                 display: 'flex',
                 p: 1,
-                justifyContent: 'space-between',
+                justifyContent: 'center',
                 position: 'relative',
             }}
         >
-            <IconButton color="info" href="/">
-                <HomeIcon />
-            </IconButton>
-
             <Box
                 sx={{
                     display: 'flex',

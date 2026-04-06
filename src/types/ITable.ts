@@ -59,6 +59,7 @@ export interface IReservation {
     items: IReservationItem[]
     crossDelay?: number
     position?: number
+    fon: number
 }
 
 export interface IReservationMapping extends IReservation {

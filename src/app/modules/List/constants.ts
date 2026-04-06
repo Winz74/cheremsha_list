@@ -18,6 +18,15 @@ export const DottedColors: IColorStatus = {
     delete: '#ff000090',
 }
 
+export const EmojiColors: IColorStatus = {
+    init: '%2300ACC190',
+    late: '%2300897B90',
+    active: '%237CB34290',
+    delay: '%23FB8C0090',
+    close: '%23455A6490',
+    delete: '%23ff000090',
+}
+
 export const StatusText: IColorStatus = {
     init: 'Ожидаем',
     late: 'Опаздывает',

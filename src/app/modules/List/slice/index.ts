@@ -64,6 +64,7 @@ const slice = createSlice({
                 close_status: 'none',
                 date: '',
                 items: [],
+                fon: 0,
             },
         },
         count: {
@@ -112,6 +113,7 @@ const slice = createSlice({
                 close_status: 'none',
                 date: '',
                 items: [],
+                fon: 0,
             },
         },
         form: {
@@ -153,6 +155,7 @@ const slice = createSlice({
                 close_status: 'none',
                 date: '',
                 items: [],
+                fon: 0,
             },
         },
     }),

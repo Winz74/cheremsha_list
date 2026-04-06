@@ -25,5 +25,13 @@ export const Pages: React.FC = () => (
                 </Game>
             }
         />
+        <Route
+            path={'/'}
+            element={
+                <Game>
+                    <List />
+                </Game>
+            }
+        />
     </Routes>
 )

@@ -29,6 +29,11 @@ import { ResetModal } from './ResetModal'
 
 export const List: React.FC = () => {
     const { place } = useParams<{ place?: string }>()
+    const finalPlace = useMemo(() => {
+        const { hostname } = location
+        const path = hostname.split('.')[0]
+        return place || path
+    }, [place])
     const dispatch = useDispatch()
     const date = useSelector(selectDate)
     const filterStatus = useSelector(selectFilterStatus)
@@ -132,7 +137,7 @@ export const List: React.FC = () => {
                 listsActions.loadTables({
                     date,
                     status: filterStatus,
-                    place,
+                    place: finalPlace,
                 })
             )
 
@@ -238,7 +243,7 @@ export const List: React.FC = () => {
 
             <ControlBlock />
 
-            <TablesList height={heightItem} data={data} />
+            <TablesList top={72} height={heightItem} data={data} />
 
             <ScrollBlock scrollLeft={scrollLeft}>
                 <ScrollList width={halfWidth} count={34}>

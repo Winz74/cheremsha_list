@@ -80,6 +80,7 @@ export const AddReservation: React.FC<{
                 },
                 date,
                 items: [],
+                fon: 0,
             })
         )
     }

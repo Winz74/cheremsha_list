@@ -1,6 +1,6 @@
 import { Air as AirIcon, TableBar as TableBarIcon } from '@mui/icons-material'
 import { Box, Typography } from '@mui/material'
-import { Colors, DottedColors } from 'app/modules/List/constants'
+import { Colors, DottedColors, EmojiColors } from 'app/modules/List/constants'
 import { listsActions } from 'app/modules/List/slice'
 import { convertTimeToText, curretnTime } from 'app/modules/List/utils'
 import { selectLastReservationById } from 'app/modules/Reservation/slice/selectors'
@@ -105,6 +105,10 @@ export const ReservationItem: React.FC<{
         return DottedColors[reservationStatus]
     }, [reservationStatus])
 
+    const currentEmojiColor = useMemo(() => {
+        return EmojiColors[reservationStatus]
+    }, [reservationStatus])
+
     const currentTableTimestamp = useMemo(() => {
         if (reservationStatus !== 'active' && reservationStatus !== 'delay') {
             return -1
@@ -144,56 +148,6 @@ export const ReservationItem: React.FC<{
             })
         return size
     }, [reservation])
-
-    // const currentHookahPosition = useMemo(() => {
-    //     if (reservationStatus !== 'active' && reservationStatus !== 'delay') return -1
-    //     if (!filterHookah.length) return -1
-
-    //     const hookah = filterHookah[filterHookah.length - 1]
-
-    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-    //     const startTime = hookahTimeHour * 60 + hookah.time.minute
-
-    //     const tableTimeHour = reservation.start.hour > 10 ? reservation.start.hour : reservation.start.hour + 24
-    //     const startTableTime = tableTimeHour * 60 + reservation.start.minute
-    //     return (startTime - startTableTime) * minWidth
-    // }, [filterHookah, reservationStatus, reservation, minWidth])
-
-    // const firstCoalPosition = useMemo(() => {
-    //     if (currentHookahPosition < 0) return -1
-
-    //     const hookah = filterHookah[filterHookah.length - 1]
-
-    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-    //     const startTime = hookahTimeHour * 60 + hookah.time.minute + 25
-
-    //     if (startTime - currentTime < -10) return -1
-
-    //     const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
-    //     const endTableTime = tableTimeHour * 60 + reservation.end.minute
-
-    //     if (startTime > endTableTime) return -1
-
-    //     return currentHookahPosition + 25 * minWidth
-    // }, [currentHookahPosition, minWidth, currentTime, filterHookah, reservation])
-
-    // const secondCoalPosition = useMemo(() => {
-    //     if (currentHookahPosition < 0) return -1
-
-    //     const hookah = filterHookah[filterHookah.length - 1]
-
-    //     const hookahTimeHour = hookah.time.hour > 10 ? hookah.time.hour : hookah.time.hour + 24
-    //     const startTime = hookahTimeHour * 60 + hookah.time.minute + 40
-
-    //     if (startTime - currentTime < -10) return -1
-
-    //     const tableTimeHour = reservation.end.hour > 10 ? reservation.end.hour : reservation.end.hour + 24
-    //     const endTableTime = tableTimeHour * 60 + reservation.end.minute
-
-    //     if (startTime > endTableTime) return -1
-
-    //     return currentHookahPosition + 40 * minWidth
-    // }, [currentHookahPosition, minWidth, currentTime, filterHookah])
 
     const currentHookahTimestamp = useMemo(() => {
         if (reservationStatus !== 'active' && reservationStatus !== 'delay') return -1
@@ -301,14 +255,17 @@ export const ReservationItem: React.FC<{
                 borderBottomRightRadius: !free && reservation.endCrossMinutes > 0 ? 0 : '8px',
                 background: currentColor,
                 border: '1px solid #fff',
-                // height: `${isChairVisible ? heightItem * reservation.guests - 8 : itemHeight}px`,
                 height: `${itemHeight}px`,
                 left: `${start}px`,
-                // overflow: 'hidden',
                 boxSizing: 'border-box',
                 zIndex: 2,
-                backgroundImage: `radial-gradient(${currentDottedColor} 20%, transparent 20%), radial-gradient(${currentDottedColor} 20%, transparent 20%)`,
-                backgroundSize: '10px 10px',
+                backgroundImage:
+                    reservation.fon === 2
+                        ? `url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><foreignObject width=%22100px%22 height=%22100px%22><div xmlns=%22http://www.w3.org/1999/xhtml%22 style=%22color:transparent;text-shadow: 0 0 ${currentEmojiColor};font-size:70px%22>💩</div></foreignObject></svg>")`
+                        : reservation.fon === 1
+                        ? `url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><foreignObject width=%22100px%22 height=%22100px%22><div xmlns=%22http://www.w3.org/1999/xhtml%22 style=%22color:transparent;text-shadow: 0 0 ${currentEmojiColor};font-size:70px%22>💋</div></foreignObject></svg>")`
+                        : `radial-gradient(${currentDottedColor} 20%, transparent 20%), radial-gradient(${currentDottedColor} 20%, transparent 20%)`,
+                backgroundSize: !reservation.fon ? '10px 10px' : '14px 14px',
                 backgroundPosition: '0 0, 5px 5px',
             }}
             onClick={handleClick}
@@ -451,36 +408,6 @@ export const ReservationItem: React.FC<{
                         </Box>
                     </Box>
                 )}
-
-            {/* {(reservationStatus === 'active' || reservationStatus === 'delay') && (
-                <>
-                    {firstCoalPosition > -1 && (
-                        <Box
-                            sx={{
-                                position: 'absolute',
-                                width: '2px',
-                                height: '100%',
-                                background: '#795548',
-                                top: 0,
-                                left: `${firstCoalPosition}px`,
-                            }}
-                        ></Box>
-                    )}
-                    {secondCoalPosition > -1 && (
-                        <Box
-                            sx={{
-                                position: 'absolute',
-                                width: '6px',
-                                height: '100%',
-                                borderLeft: '2px solid #795548',
-                                borderRight: '2px solid #795548',
-                                top: 0,
-                                left: `${secondCoalPosition}px`,
-                            }}
-                        ></Box>
-                    )}
-                </>
-            )} */}
 
             {reservation.startCrossMinutes > 0 && (
                 <Box

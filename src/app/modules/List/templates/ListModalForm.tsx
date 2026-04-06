@@ -1,5 +1,5 @@
 import { LoadingButton } from '@mui/lab'
-import { Box, Container, TextField, Typography } from '@mui/material'
+import { Box, Container, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 import { Modal } from 'app/components/Modal'
 import { useFormik } from 'formik'
 import React, { useEffect, useMemo, useState } from 'react'
@@ -27,6 +27,10 @@ interface IReservMap {
 
 export const ListModalForm: React.FC = () => {
     const dispatch = useDispatch()
+
+    const handleAlignment = (event: React.MouseEvent<HTMLElement>, newAlignment: number) => {
+        formik.setFieldValue('fon', newAlignment)
+    }
 
     const { data, status, open } = useSelector(selectForm)
 
@@ -495,6 +499,15 @@ export const ListModalForm: React.FC = () => {
                                 error={!!formik.errors.comment && formik.touched.comment}
                                 onChange={formik.handleChange}
                             />
+                        </Box>
+
+                        <Box>
+                            <Typography variant="body2">Настроение:</Typography>
+                            <ToggleButtonGroup value={formik.values.fon} exclusive onChange={handleAlignment}>
+                                <ToggleButton value={0}>•</ToggleButton>
+                                <ToggleButton value={1}>💋</ToggleButton>
+                                <ToggleButton value={2}>💩</ToggleButton>
+                            </ToggleButtonGroup>
                         </Box>
                     </Box>
                 </Container>
