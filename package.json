@@ -34,8 +34,9 @@
     "yup": "^0.32.11"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts --max_old_space_size=4096 build",
+    "start": "cross-env REACT_APP_API_HOST=/ react-scripts start",
+    "build": "cross-env REACT_APP_PROJECT_TYPE=personal react-scripts --max_old_space_size=4096 build",
+    "build-corp": "cross-env REACT_APP_PROJECT_TYPE=corp PUBLIC_URL=/list react-scripts --max_old_space_size=4096 build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "format": "prettier --write \"src/**/*.ts{,x}\"",
@@ -75,6 +76,7 @@
     "@types/react-router-dom": "^5.3.0",
     "@typescript-eslint/eslint-plugin": "^5.15.0",
     "@typescript-eslint/parser": "^5.15.0",
+    "cross-env": "^10.1.0",
     "eslint": "^7.32.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-import": "^2.25.4",

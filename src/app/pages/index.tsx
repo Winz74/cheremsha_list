@@ -1,5 +1,6 @@
 import { Game } from 'app/modules/Layout/templates/Game'
-import { List } from 'app/modules/List/templates/List'
+import { MainList } from 'app/modules/List/templates/MainList'
+import { PathList } from 'app/modules/List/templates/PathList'
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 
@@ -13,7 +14,7 @@ export const Pages: React.FC = () => (
             path={'/list'}
             element={
                 <Game>
-                    <List />
+                    <PathList />
                 </Game>
             }
         />
@@ -21,7 +22,7 @@ export const Pages: React.FC = () => (
             path={'/list/:place'}
             element={
                 <Game>
-                    <List />
+                    <PathList />
                 </Game>
             }
         />
@@ -29,7 +30,7 @@ export const Pages: React.FC = () => (
             path={'/'}
             element={
                 <Game>
-                    <List />
+                    <MainList />
                 </Game>
             }
         />
