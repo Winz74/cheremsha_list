@@ -13,6 +13,7 @@ interface Props {
 }
 
 export const ResetButton: React.FC<Props> = ({ reservation, status }) => {
+    const isDemo = process.env.REACT_APP_API_TYPE === 'demo'
     const dispatch = useDispatch()
 
     const handleReset = () => {
@@ -21,6 +22,7 @@ export const ResetButton: React.FC<Props> = ({ reservation, status }) => {
 
     return (
         <LoadingButton
+            disabled={isDemo}
             loading={status === EStatus.PENDING}
             color="info"
             variant="contained"

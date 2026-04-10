@@ -17,6 +17,7 @@ interface Props {
 }
 
 export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStatus }) => {
+    const isDemo = process.env.REACT_APP_API_TYPE === 'demo'
     const [isTimeEdit, setTimeEdit] = useState(false)
 
     const hasExpress = useMemo(() => {
@@ -46,9 +47,19 @@ export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStat
                             gridTemplateColumns: '1fr 1fr 1fr',
                         }}
                     >
-                        <AddButton disabled={hasHookah} color="success" label="+ Экспресс" position="express" />
-                        <AddButton disabled={hasExpress} color="info" label="+ Авторский" position="author" />
-                        <AddButton disabled={hasExpress} color="primary" label="+ Два сразу" position="double" />
+                        <AddButton
+                            disabled={isDemo || hasHookah}
+                            color="success"
+                            label="+ Экспресс"
+                            position="express"
+                        />
+                        <AddButton disabled={isDemo || hasExpress} color="info" label="+ Авторский" position="author" />
+                        <AddButton
+                            disabled={isDemo || hasExpress}
+                            color="primary"
+                            label="+ Два сразу"
+                            position="double"
+                        />
                     </Box>
 
                     <Box
@@ -58,8 +69,8 @@ export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStat
                             gridTemplateColumns: '1fr 1fr',
                         }}
                     >
-                        <AddButton disabled={hasExpress} color="success" label="+ Кальян" position="hookah" />
-                        <AddButton color="info" label="+ Церемония" position="tea" />
+                        <AddButton disabled={isDemo || hasExpress} color="success" label="+ Кальян" position="hookah" />
+                        <AddButton disabled={isDemo} color="info" label="+ Церемония" position="tea" />
                     </Box>
 
                     <Box
