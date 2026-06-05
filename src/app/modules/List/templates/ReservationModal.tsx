@@ -223,8 +223,8 @@ export const ReservationModal: React.FC<{ currentTime: number }> = ({ currentTim
                                 Что за столом
                             </Typography>
 
-                            {reservation.items.map((item, index) => (
-                                <Reservation key={index} item={item} currentTime={currentTime} />
+                            {reservation.items.map((item) => (
+                                <Reservation key={item.id} item={item} currentTime={currentTime} />
                             ))}
                         </Box>
                     </Box>

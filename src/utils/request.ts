@@ -26,7 +26,7 @@ async function checkStatus(response: AxiosResponse) {
 
 export async function request(url: string, config?: AxiosRequestConfig) {
     const host = process.env.REACT_APP_API_HOST
-    const isDemo = process.env.REACT_APP_API_TYPE === 'demo'
+    const isDemo = process.env.REACT_APP_PROJECT_TYPE === 'demo'
     return isDemo
         ? apiStorage(`${host}${url}`, config)
         : axios(`${host}${url}`, {

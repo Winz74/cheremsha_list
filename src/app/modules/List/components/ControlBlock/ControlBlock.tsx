@@ -15,7 +15,7 @@ export const ControlBlock: React.FC = () => {
             sx={{
                 display: 'flex',
                 p: 1,
-                justifyContent: process.env.REACT_APP_PROJECT_TYPE === 'personal' ? 'center' : 'space-between',
+                justifyContent: process.env.REACT_APP_PROJECT_TYPE === 'corp' ? 'space-between' : 'center',
                 position: 'relative',
             }}
         >

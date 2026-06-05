@@ -93,6 +93,7 @@ export const FreeTableModal: React.FC<FreeTableModalProps> = ({
                                 isChairVisible={true}
                                 chair={table.position}
                                 tableIndex={tableIndex}
+                                guests={1}
                             />
                         ))}
                     </ScrollList>

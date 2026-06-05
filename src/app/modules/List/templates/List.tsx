@@ -240,11 +240,7 @@ export const List: React.FC<Props> = ({ place }) => {
 
             <ControlBlock />
 
-            <TablesList
-                top={process.env.REACT_APP_PROJECT_TYPE === 'personal' ? 72 : 92}
-                height={heightItem}
-                data={data}
-            />
+            <TablesList top={process.env.REACT_APP_PROJECT_TYPE === 'corp' ? 92 : 72} height={heightItem} data={data} />
 
             <ScrollBlock scrollLeft={scrollLeft}>
                 <ScrollList width={halfWidth} count={34}>
@@ -259,6 +255,7 @@ export const List: React.FC<Props> = ({ place }) => {
                             timeLines={tl}
                             count={COUNT_HOURS}
                             tableIndex={tableIndex}
+                            guests={2}
                         />
                     ))}
                 </ScrollList>

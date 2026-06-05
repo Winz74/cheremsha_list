@@ -20,7 +20,8 @@ export const AddReservation: React.FC<{
     curDate: string
     curDateInt: number
     chair?: number
-}> = ({ width, heightItem, left, time, table, currentTime, date, dateInt, curDateInt, chair = 1 }) => {
+    guests: number
+}> = ({ width, heightItem, left, time, table, currentTime, date, dateInt, curDateInt, chair = 1, guests = 2 }) => {
     const dispatch = useDispatch()
 
     const filterStatus = useSelector(selectFilterStatus)
@@ -59,7 +60,7 @@ export const AddReservation: React.FC<{
                 name: '',
                 phone: '',
                 comment: '',
-                guests: 2,
+                guests,
                 start_table: chair,
                 status,
                 close_status: 'none',

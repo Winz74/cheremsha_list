@@ -57,7 +57,6 @@ const readData = (fullUrl: string, config?: AxiosRequestConfig) => {
 
     if (parseData) {
         writeData(url, method, parseData)
-        console.log(`PDDTF readData ${key}`, parseData)
         return parseData
     }
 

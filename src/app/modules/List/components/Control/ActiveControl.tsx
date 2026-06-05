@@ -17,7 +17,7 @@ interface Props {
 }
 
 export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStatus }) => {
-    const isDemo = process.env.REACT_APP_API_TYPE === 'demo'
+    const isDemo = process.env.REACT_APP_PROJECT_TYPE === 'demo'
     const [isTimeEdit, setTimeEdit] = useState(false)
 
     const hasExpress = useMemo(() => {

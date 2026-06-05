@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const ResetButton: React.FC<Props> = ({ reservation, status }) => {
-    const isDemo = process.env.REACT_APP_API_TYPE === 'demo'
+    const isDemo = process.env.REACT_APP_PROJECT_TYPE === 'demo'
     const dispatch = useDispatch()
 
     const handleReset = () => {

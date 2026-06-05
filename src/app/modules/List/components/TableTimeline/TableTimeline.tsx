@@ -21,7 +21,19 @@ export const TableTimeline: React.FC<{
     isChairVisible?: boolean
     chair?: number
     tableIndex: ITableIndex
-}> = ({ table, heightItem, width, timeLines, count, currentTime, tableIndex, isChairVisible = false, chair = 1 }) => {
+    guests: number
+}> = ({
+    table,
+    heightItem,
+    width,
+    timeLines,
+    count,
+    currentTime,
+    tableIndex,
+    isChairVisible = false,
+    chair = 1,
+    guests = 2,
+}) => {
     const dispatch = useDispatch()
 
     const getLastReservation = useSelector(selectLastReservationById)
@@ -203,6 +215,7 @@ export const TableTimeline: React.FC<{
                     curDate={curDate}
                     date={date}
                     chair={chair}
+                    guests={guests}
                 />
             ))}
 
