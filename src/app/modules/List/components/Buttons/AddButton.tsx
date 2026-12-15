@@ -16,7 +16,7 @@ export const AddButton: React.FC<{
     const itemStatus = useSelector(selectItemStatus)
     const { reservation } = useSelector(selectModal)
 
-    const handleAddItem = (status: IReservationItemStatus) => {
+    const handleAddItem = () => {
         const now = new Date()
         const minute = now.getMinutes()
         const hour = now.getHours()
@@ -25,7 +25,7 @@ export const AddButton: React.FC<{
                 id: '',
                 tid: reservation.tid,
                 rid: reservation.main_id !== '0' ? reservation.main_id : reservation.id,
-                position: status,
+                position,
                 time: {
                     hour,
                     minute,
@@ -44,7 +44,7 @@ export const AddButton: React.FC<{
             sx={{
                 height: '64px',
             }}
-            onClick={() => handleAddItem(position)}
+            onClick={handleAddItem}
         >
             {label}
         </LoadingButton>

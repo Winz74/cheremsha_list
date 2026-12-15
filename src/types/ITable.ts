@@ -12,7 +12,7 @@ export type IReservationStatus = 'init' | 'late' | 'active' | 'close' | 'delay' 
 
 export type IReservationCloseStatus = 'none' | 'late' | 'close' | 'passport'
 
-export type IReservationItemStatus = 'hookah' | 'tea' | 'author' | 'express' | 'double'
+export type IReservationItemStatus = 'hookah' | 'tea' | 'author' | 'express' | 'double' | 'cigar' | 'perfume'
 
 export type IColorStatus = { [key in IReservationStatus]: string }
 

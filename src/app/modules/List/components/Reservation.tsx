@@ -1,10 +1,12 @@
 import {
     Air as AirIcon,
+    AutoFixHigh as AutoFixHighIcon,
     Delete as DeleteIcon,
     ElectricBolt as ElectricBoltIcon,
     EmojiFoodBeverage as EmojiFoodBeverageIcon,
     Filter2 as Filter2Icon,
     Redeem as RedeemIcon,
+    SmokingRooms as SmokingRoomsIcon,
 } from '@mui/icons-material'
 import { Box, CircularProgress, IconButton, Typography } from '@mui/material'
 import React, { useState } from 'react'
@@ -26,11 +28,19 @@ const convertStatusToText = (status: IReservationItemStatus) => {
             return 'Кальян'
         case 'tea':
             return 'Церемония'
+        case 'cigar':
+            return 'Сигара'
+        case 'perfume':
+            return 'Парфюм'
     }
 }
 
 const convertStatusToIcon = (status: IReservationItemStatus) => {
     switch (status) {
+        case 'perfume':
+            return <AutoFixHighIcon />
+        case 'cigar':
+            return <SmokingRoomsIcon />
         case 'author':
             return <RedeemIcon />
         case 'double':

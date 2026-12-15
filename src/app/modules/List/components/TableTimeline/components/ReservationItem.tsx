@@ -1,5 +1,5 @@
 import { Air as AirIcon, TableBar as TableBarIcon } from '@mui/icons-material'
-import { Box, Typography } from '@mui/material'
+import { Box, SxProps, Theme, Typography } from '@mui/material'
 import { Colors, DottedColors, EmojiColors } from 'app/modules/List/constants'
 import { listsActions } from 'app/modules/List/slice'
 import { convertTimeToText, curretnTime } from 'app/modules/List/utils'
@@ -128,7 +128,7 @@ export const ReservationItem: React.FC<{
     }, [currentTableTimestamp])
 
     const filterHookah = useMemo(() => {
-        return reservation.items.filter((item) => item.position !== 'tea')
+        return reservation.items //.filter((item) => item.position !== 'tea')
     }, [reservation])
 
     const nameSize = useMemo(() => {
@@ -240,6 +240,90 @@ export const ReservationItem: React.FC<{
                     transform: 'rotate(0.15turn)',
                 },
             }
+        } else if (position === 'cigar') {
+            return {
+                width: '12px',
+                height: '12px',
+                position: 'relative',
+                ':after': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '7px',
+                    left: '0px',
+                    width: '10px',
+                    height: '4px',
+                    backgroundColor: '#fff',
+                    transform: 'rotate(-0.15turn)',
+                    borderBottomLeftRadius: '2px',
+                    borderTopLeftRadius: '2px',
+                },
+                ':before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '0px',
+                    left: '8px',
+                    width: '4px',
+                    height: '4px',
+                    backgroundColor: '#fff',
+                    transform: 'rotate(-0.15turn)',
+                    borderBottomRightRadius: '2px',
+                    borderTopRightRadius: '2px',
+                },
+            } as SxProps<Theme>
+        } else if (position === 'perfume') {
+            return {
+                width: '12px',
+                height: '12px',
+                position: 'relative',
+                ':after': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '4px',
+                    left: '0px',
+                    width: '12px',
+                    height: '8px',
+                    backgroundColor: '#fff',
+                    borderBottomLeftRadius: '2px',
+                    borderBottomRightRadius: '2px',
+                },
+                ':before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '0px',
+                    left: '2px',
+                    width: '8px',
+                    height: '3px',
+                    backgroundColor: '#fff',
+                    borderTopLeftRadius: '2px',
+                    borderTopRightRadius: '2px',
+                },
+            } as SxProps<Theme>
+        } else if (position === 'tea') {
+            return {
+                width: '12px',
+                height: '12px',
+                position: 'relative',
+                ':after': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '0px',
+                    left: '2px',
+                    width: '8px',
+                    height: '6px',
+                    backgroundColor: '#fff',
+                    borderRadius: '2px',
+                },
+                ':before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '0px',
+                    left: '5px',
+                    width: '2px',
+                    height: '12px',
+                    backgroundColor: '#fff',
+                    borderRadius: '2px',
+                },
+            } as SxProps<Theme>
         }
     }
 

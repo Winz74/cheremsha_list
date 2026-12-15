@@ -6,6 +6,7 @@ import { EStatus } from 'types'
 import { IReservation, IReservationStatus } from 'types/ITable'
 
 import { AddButton } from '../Buttons/AddButton'
+import { MoreButton } from '../Buttons/MoreButton'
 import { AddTimeControl } from './AddTimeControl'
 import { EditButton } from './EditButton'
 import { ResetButton } from './ResetButton'
@@ -19,6 +20,7 @@ interface Props {
 export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStatus }) => {
     const isDemo = process.env.REACT_APP_PROJECT_TYPE === 'demo'
     const [isTimeEdit, setTimeEdit] = useState(false)
+    const [isShowMore, setShowMore] = useState(false)
 
     const hasExpress = useMemo(() => {
         return reservation.items.findIndex((i) => i.position === 'express') !== -1
@@ -32,6 +34,10 @@ export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStat
         )
     }, [reservation])
 
+    const toggleMore = () => {
+        setShowMore((value) => !value)
+    }
+
     useEffect(() => {
         setTimeEdit(false)
     }, [reservation])
@@ -40,28 +46,23 @@ export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStat
         <>
             {!isTimeEdit && (
                 <>
-                    <Box
-                        sx={{
-                            display: 'grid',
-                            gap: 1,
-                            gridTemplateColumns: '1fr 1fr 1fr',
-                        }}
-                    >
-                        <AddButton
-                            disabled={isDemo || hasHookah}
-                            color="success"
-                            label="+ Экспресс"
-                            position="express"
-                        />
-                        <AddButton disabled={isDemo || hasExpress} color="info" label="+ Авторский" position="author" />
-                        <AddButton
-                            disabled={isDemo || hasExpress}
-                            color="primary"
-                            label="+ Два сразу"
-                            position="double"
-                        />
-                    </Box>
-
+                    {isShowMore && (
+                        <Box
+                            sx={{
+                                display: 'grid',
+                                gap: 1,
+                                gridTemplateColumns: '5fr 7fr',
+                            }}
+                        >
+                            <AddButton
+                                disabled={isDemo || hasExpress}
+                                color="primary"
+                                label="+ Парфюм"
+                                position="perfume"
+                            />
+                            <AddButton disabled={isDemo} color="inherit" label="+ Сигара" position="cigar" />
+                        </Box>
+                    )}
                     <Box
                         sx={{
                             display: 'grid',
@@ -69,8 +70,51 @@ export const ActiveControl: React.FC<Props> = ({ reservation, status, handleStat
                             gridTemplateColumns: '1fr 1fr',
                         }}
                     >
-                        <AddButton disabled={isDemo || hasExpress} color="success" label="+ Кальян" position="hookah" />
-                        <AddButton disabled={isDemo} color="info" label="+ Церемония" position="tea" />
+                        {!isShowMore && (
+                            <>
+                                <AddButton
+                                    disabled={isDemo || hasHookah}
+                                    color="info"
+                                    label="+ Экспресс"
+                                    position="express"
+                                />
+                                <AddButton
+                                    disabled={isDemo || hasExpress}
+                                    color="primary"
+                                    label="+ Два сразу"
+                                    position="double"
+                                />
+                            </>
+                        )}
+                        {isShowMore && (
+                            <>
+                                <AddButton
+                                    disabled={isDemo || hasExpress}
+                                    color="success"
+                                    label="+ Авторский"
+                                    position="author"
+                                />
+                                <AddButton disabled={isDemo} color="info" label="+ Церемония" position="tea" />
+                            </>
+                        )}
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gap: 1,
+                            gridTemplateColumns: !isShowMore ? '7fr 5fr' : '1fr',
+                        }}
+                    >
+                        {!isShowMore && (
+                            <AddButton
+                                disabled={isDemo || hasExpress}
+                                color="success"
+                                label="+ Кальян"
+                                position="hookah"
+                            />
+                        )}
+                        <MoreButton isOpen={isShowMore} color="warning" label="Еще" onClick={toggleMore} />
                     </Box>
 
                     <Box
