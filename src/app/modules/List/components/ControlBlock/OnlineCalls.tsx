@@ -2,6 +2,8 @@ import { Box, Button, Popover, Typography } from '@mui/material'
 import React, { useEffect, useRef, useState } from 'react'
 import { request } from 'utils/request'
 
+import { mountNotifications } from './notifications'
+
 type Call = {
     id: number
     day: string
@@ -30,7 +32,12 @@ export function seatLabel(venue: string, seat: number, guests: number) {
 }
 
 export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => void }) {
+    const buttonRef = useRef<HTMLButtonElement>(null)
     const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
+    const [pushRoot, setPushRoot] = useState<HTMLDivElement | null>(null)
+    useEffect(() => {
+        if (pushRoot) return mountNotifications(pushRoot, request, () => setAnchor(buttonRef.current))
+    }, [pushRoot])
     const [rows, setRows] = useState<Call[]>([])
     const [offline, setOffline] = useState(false)
     const [message, setMessage] = useState('')
@@ -97,6 +104,7 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
     return (
         <>
             <Button
+                ref={buttonRef}
                 aria-haspopup="dialog"
                 aria-expanded={!!anchor}
                 onClick={(event) => {
@@ -116,6 +124,7 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
                 </span>
             </Button>
             <Popover
+                keepMounted
                 open={!!anchor}
                 anchorEl={anchor}
                 onClose={() => setAnchor(null)}
@@ -171,6 +180,7 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
                                 </Box>
                             )
                         })}
+                    <div ref={setPushRoot} />
                 </Box>
             </Popover>
         </>
