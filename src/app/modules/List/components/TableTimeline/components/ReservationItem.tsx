@@ -97,13 +97,17 @@ export const ReservationItem: React.FC<{
         return reservation.status
     }, [reservation, currentTime])
 
+    const online =
+        /^(okr19|hrz19)-/.test(reservation.uniq) ||
+        /^Сайт (Окружения|HORIZON) · звонок подтверждён/.test(reservation.comment)
+    const orange = online && reservationStatus === 'init'
     const currentColor = useMemo(() => {
-        return Colors[reservationStatus]
-    }, [reservationStatus])
+        return orange ? '#FF8333' : Colors[reservationStatus]
+    }, [reservationStatus, orange])
 
     const currentDottedColor = useMemo(() => {
-        return DottedColors[reservationStatus]
-    }, [reservationStatus])
+        return orange ? '#E66B1944' : DottedColors[reservationStatus]
+    }, [reservationStatus, orange])
 
     const currentEmojiColor = useMemo(() => {
         return EmojiColors[reservationStatus]
@@ -132,8 +136,8 @@ export const ReservationItem: React.FC<{
     }, [reservation])
 
     const nameSize = useMemo(() => {
-        return reservation.name.length * 10 + 8
-    }, [reservation])
+        return reservation.name.length * 10 + 8 + (online ? 18 : 0)
+    }, [reservation, online])
 
     const rightPositionStatus = useMemo(() => {
         let size = 236
@@ -530,7 +534,7 @@ export const ReservationItem: React.FC<{
             <Typography
                 variant="body1"
                 sx={{
-                    color: '#FFF',
+                    color: orange ? '#351500' : '#FFF',
                     lineHeight: `${itemHeight}px`,
                     pl: reservation.pid !== '0' ? '30px' : '8px',
                     position: 'relative',
@@ -541,6 +545,7 @@ export const ReservationItem: React.FC<{
                     overflow: 'hidden',
                 }}
             >
+                {online && '◈ '}
                 {reservation.name}
             </Typography>
 
