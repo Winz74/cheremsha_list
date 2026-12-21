@@ -100,14 +100,14 @@ export const ReservationItem: React.FC<{
     const online =
         /^(okr19|hrz19)-/.test(reservation.uniq) ||
         /^Сайт (Окружения|HORIZON) · звонок подтверждён/.test(reservation.comment)
-    const orange = online && reservationStatus === 'init'
+    const highlightOnline = online && reservationStatus === 'init'
     const currentColor = useMemo(() => {
-        return orange ? '#FF8333' : Colors[reservationStatus]
-    }, [reservationStatus, orange])
+        return highlightOnline ? '#FF91BC' : Colors[reservationStatus]
+    }, [reservationStatus, highlightOnline])
 
     const currentDottedColor = useMemo(() => {
-        return orange ? '#E66B1944' : DottedColors[reservationStatus]
-    }, [reservationStatus, orange])
+        return highlightOnline ? '#DB518D44' : DottedColors[reservationStatus]
+    }, [reservationStatus, highlightOnline])
 
     const currentEmojiColor = useMemo(() => {
         return EmojiColors[reservationStatus]
@@ -534,7 +534,7 @@ export const ReservationItem: React.FC<{
             <Typography
                 variant="body1"
                 sx={{
-                    color: orange ? '#351500' : '#FFF',
+                    color: highlightOnline ? '#46152F' : '#FFF',
                     lineHeight: `${itemHeight}px`,
                     pl: reservation.pid !== '0' ? '30px' : '8px',
                     position: 'relative',
