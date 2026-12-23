@@ -7,6 +7,7 @@ import { mountNotifications } from './notifications'
 type Call = {
     id: number
     day: string
+    created?: string | number
     starts: number
     minutes: number
     seat: number
@@ -14,6 +15,16 @@ type Call = {
     seatLimit?: number
     name: string
     phone: string
+}
+
+function receivedAt(created?: string | number) {
+    const seconds = Number(created)
+    if (!Number.isInteger(seconds) || seconds <= 0 || seconds >= 1e10) return ''
+    const date = new Date(seconds * 1000)
+    const timeZone = 'Asia/Yekaterinburg'
+    const day = date.toLocaleDateString('ru-RU', { timeZone })
+    const time = date.toLocaleTimeString('ru-RU', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false })
+    return 'Заявка поступила ' + day + ' в ' + time
 }
 
 const clock = (t: number) => new Date(t * 60000).toISOString().slice(11, 16)
@@ -42,7 +53,7 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
     const [offline, setOffline] = useState(false)
     const [message, setMessage] = useState('')
     const [busy, setBusy] = useState(false)
-    const reload = useRef(() => {})
+    const reload = useRef<() => void>(() => undefined)
     const currentRefresh = useRef(refresh)
     currentRefresh.current = refresh
     const endpoint = 'tables/callbackqueue'
@@ -144,6 +155,7 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
                     {!offline && !rows.length && 'Заявок на прозвон нет.'}
                     {!offline &&
                         rows.map((row) => {
+                            const received = receivedAt(row.created)
                             const start = +row.starts
                             const end = start + +row.minutes
                             const day = new Date(Date.parse(row.day + 'T00:00Z') + start * 60000)
@@ -155,6 +167,11 @@ export function OnlineCalls({ venue, refresh }: { venue: string; refresh: () => 
                                         {clock(end)}
                                         {start < 1440 && end >= 1440 && ' (+1)'}
                                     </strong>
+                                    {received && (
+                                        <Typography component="div" variant="caption" color="text.secondary">
+                                            {received}
+                                        </Typography>
+                                    )}
                                     <Typography>
                                         {seatLabel(venue, +row.seat, +row.guests)} · гостей {row.guests} · № {row.id}
                                     </Typography>
