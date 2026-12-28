@@ -17,6 +17,7 @@ export function mountNotifications(root, api, openQueue) {
     const post = async (action, subscription) => {
         const result = await api('tables/callbackqueue', {
             method: 'POST',
+            roundBackground: action === 'pushRefresh',
             data: { action, subscription: subscription?.toJSON() },
             timeout: 10000,
         })

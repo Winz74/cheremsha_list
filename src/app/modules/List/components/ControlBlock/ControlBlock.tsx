@@ -2,12 +2,23 @@ import './styles.css'
 
 import { Home as HomeIcon } from '@mui/icons-material'
 import { Box, IconButton, Typography } from '@mui/material'
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
+import { request } from 'utils/request'
 
 import { selectCount } from '../../slice/selectors'
-
 import { OnlineCalls } from './OnlineCalls'
+import { mountRoundCalls } from './roundPanel'
+
+function RoundControls({ refresh }: { refresh: () => void }) {
+    const dock = useRef<HTMLDivElement>(null)
+    const currentRefresh = useRef(refresh)
+    currentRefresh.current = refresh
+    useEffect(() => {
+        if (dock.current) return mountRoundCalls(dock.current, request, () => currentRefresh.current())
+    }, [])
+    return <div ref={dock} style={{ flexShrink: 0, position: 'relative', zIndex: 12 }} />
+}
 
 export const ControlBlock: React.FC<{ place?: string; refresh: () => void }> = ({ place, refresh }) => {
     const venue = window.location.hostname.split('.')[0]
@@ -77,7 +88,12 @@ export const ControlBlock: React.FC<{ place?: string; refresh: () => void }> = (
                     <Typography variant="body3">{count.tea}</Typography>
                 </Box>
             </Box>
-            {enabled && <OnlineCalls venue={venue} refresh={refresh} />}
+            {enabled &&
+                (venue === 'round' ? (
+                    <RoundControls refresh={refresh} />
+                ) : (
+                    <OnlineCalls venue={venue} refresh={refresh} />
+                ))}
         </Box>
     )
 }

@@ -1,5 +1,7 @@
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import CallIcon from '@mui/icons-material/Call'
 import FindInPageIcon from '@mui/icons-material/FindInPage'
+import HistoryIcon from '@mui/icons-material/History'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 import ZoomInIcon from '@mui/icons-material/ZoomIn'
@@ -56,7 +58,21 @@ export const List: React.FC<Props> = ({ place }) => {
         tl.push(halfWidth * index)
     }
 
+    const isRound =
+        process.env.REACT_APP_PROJECT_TYPE === 'personal' &&
+        place === 'round' &&
+        window.location.hostname === 'round.broni.site'
+    const openPanel = (event: string) => {
+        handleClose()
+        window.dispatchEvent(new Event(event))
+    }
     const actions = [
+        ...(isRound
+            ? [
+                  { icon: <CallIcon />, name: 'Звонки', onClick: () => openPanel('round:line') },
+                  { icon: <HistoryIcon />, name: 'История', onClick: () => openPanel('round:history') },
+              ]
+            : []),
         {
             icon: <CalendarMonthIcon />,
             name: 'Календарь',
@@ -256,7 +272,20 @@ export const List: React.FC<Props> = ({ place }) => {
                 <CurrentTime width={halfWidth} changeScroll={setScrollLeft} />
                 <SpeedDial
                     ariaLabel="Дополнительные функции"
-                    sx={{ position: 'fixed', bottom: 16, right: 16 }}
+                    sx={{
+                        position: 'fixed',
+                        bottom: 16,
+                        right: 16,
+                        ...(isRound
+                            ? {
+                                  '& .MuiSpeedDial-actions': {
+                                      maxHeight: 'calc(100dvh - 90px)',
+                                      overflowY: 'auto',
+                                      scrollbarWidth: 'none',
+                                  },
+                              }
+                            : {}),
+                    }}
                     icon={<SpeedDialIcon />}
                     onClose={handleClose}
                     onOpen={handleOpen}
