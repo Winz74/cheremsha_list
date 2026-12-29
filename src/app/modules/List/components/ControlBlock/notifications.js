@@ -13,7 +13,10 @@ export function mountNotifications(root, api, openQueue) {
         sub = null,
         working = false,
         enabled = false
-    const reg = () => navigator.serviceWorker.register('/journal-notify.js', { scope: '/' })
+    const reg = () =>
+        window.location.hostname === 'hrzn.znaem.site'
+            ? navigator.serviceWorker.register('/list/journal-notify.js', { scope: '/list/round' })
+            : navigator.serviceWorker.register('/journal-notify.js', { scope: '/' })
     const post = async (action, subscription) => {
         const result = await api('tables/callbackqueue', {
             method: 'POST',

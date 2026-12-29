@@ -18,6 +18,7 @@ import { ScrollList } from '../components/ScrollList'
 import { TablesList } from '../components/TablesList'
 import { TableTimeline } from '../components/TableTimeline'
 import { TimesList } from '../components/TimesList'
+import { isRoundJournal } from '../roundVenue'
 import { listsActions } from '../slice'
 import { selectDate, selectFilterStatus, selectTables } from '../slice/selectors'
 import { ICount } from '../slice/types'
@@ -58,10 +59,7 @@ export const List: React.FC<Props> = ({ place }) => {
         tl.push(halfWidth * index)
     }
 
-    const isRound =
-        process.env.REACT_APP_PROJECT_TYPE === 'personal' &&
-        place === 'round' &&
-        window.location.hostname === 'round.broni.site'
+    const isRound = isRoundJournal(place)
     const openPanel = (event: string) => {
         handleClose()
         window.dispatchEvent(new Event(event))

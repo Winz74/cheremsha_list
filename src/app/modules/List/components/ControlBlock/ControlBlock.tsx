@@ -6,6 +6,7 @@ import React, { useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
 import { request } from 'utils/request'
 
+import { isRoundJournal } from '../../roundVenue'
 import { selectCount } from '../../slice/selectors'
 import { OnlineCalls } from './OnlineCalls'
 import { mountRoundCalls } from './roundPanel'
@@ -21,11 +22,12 @@ function RoundControls({ refresh }: { refresh: () => void }) {
 }
 
 export const ControlBlock: React.FC<{ place?: string; refresh: () => void }> = ({ place, refresh }) => {
-    const venue = window.location.hostname.split('.')[0]
+    const venue = isRoundJournal(place) ? 'round' : window.location.hostname.split('.')[0]
     const enabled =
-        process.env.REACT_APP_PROJECT_TYPE === 'personal' &&
-        ['round.broni.site', 'hrzn.broni.site'].includes(window.location.hostname) &&
-        venue === place
+        isRoundJournal(place) ||
+        (process.env.REACT_APP_PROJECT_TYPE === 'personal' &&
+            window.location.hostname === 'hrzn.broni.site' &&
+            venue === place)
     const count = useSelector(selectCount)
 
     return (
