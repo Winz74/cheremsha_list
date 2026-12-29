@@ -242,12 +242,41 @@ export function mountRoundCalls(dock, api, refresh) {
                     ? r.tried
                         ? 'Перезвонили в ' + chel(r.tried) + ' · без ответа'
                         : 'Нужно перезвонить'
+                    : r.calledBackAt
+                    ? 'Перезвонили · ' + chel(r.calledBackAt)
                     : r.answered
                     ? 'Разговор · ' + Math.floor(r.seconds / 60) + ' мин ' + (r.seconds % 60) + ' сек'
                     : r.direction === 'out'
                     ? 'Без ответа'
                     : 'Позже был разговор'
             )
+            if (r.pending) {
+                const done = add(item, 'button', '✓ Перезвонили')
+                done.style.cssText = 'background:#195949;color:white;min-height:44px;margin-top:8px'
+                done.onclick = async () => {
+                    done.disabled = true
+                    try {
+                        const reply = await api('tables/callbackqueue', {
+                            method: 'POST',
+                            data: { action: 'calledBack', id: String(r.id) },
+                            roundBackground: true,
+                            timeout: 10000,
+                        })
+                        if (!alive) return
+                        if (!Array.isArray(reply?.calls)) throw Error()
+                        lineRevision++
+                        lineRows = reply.calls
+                        lineStamp = reply.ts
+                        lineError = false
+                        paintBell()
+                        paintLine()
+                        toast('Отмечено «Перезвонили»')
+                    } catch {
+                        done.disabled = false
+                        toast('Не удалось сохранить отметку. Повторите ещё раз.')
+                    }
+                }
+            }
             if (r.refs?.length)
                 add(
                     item,
@@ -283,7 +312,9 @@ export function mountRoundCalls(dock, api, refresh) {
             }
         }
     }
+    let lineRevision = 0
     async function fetchLine() {
+        const revisionAtStart = lineRevision
         if (document.hidden || lineLoading) return
         lineLoading = true
         try {
@@ -294,6 +325,7 @@ export function mountRoundCalls(dock, api, refresh) {
                 timeout: 10000,
             })
             if (!alive) return
+            if (revisionAtStart !== lineRevision) return
             if (!Array.isArray(data?.calls)) throw Error()
             lineStamp = data.ts
             lineRows = data.calls
@@ -473,6 +505,8 @@ export function mountRoundCalls(dock, api, refresh) {
                 delete note.dataset.off
             }
             if ([...known].some((id) => !data.queue.some((r) => r.id === id))) refresh()
+            if (data.queue.length !== known.size || data.queue.some((r) => !known.has(r.id)))
+                window.dispatchEvent(new Event('round:pendingChange'))
             render(data.queue)
         } catch {
             if (!alive || ticket !== revision) return

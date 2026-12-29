@@ -18,6 +18,7 @@ import { ScrollList } from '../components/ScrollList'
 import { TablesList } from '../components/TablesList'
 import { TableTimeline } from '../components/TableTimeline'
 import { TimesList } from '../components/TimesList'
+import { PendingRows, usePending } from '../pending'
 import { isRoundJournal } from '../roundVenue'
 import { listsActions } from '../slice'
 import { selectDate, selectFilterStatus, selectTables } from '../slice/selectors'
@@ -60,6 +61,7 @@ export const List: React.FC<Props> = ({ place }) => {
     }
 
     const isRound = isRoundJournal(place)
+    const pending = usePending(isRound, date)
     const openPanel = (event: string) => {
         handleClose()
         window.dispatchEvent(new Event(event))
@@ -242,86 +244,92 @@ export const List: React.FC<Props> = ({ place }) => {
     }, [])
 
     return (
-        <ListLayout>
-            <Backdrop open={open} sx={{ zIndex: 100 }} />
+        <PendingRows.Provider value={filterStatus === 'active' ? pending : []}>
+            <ListLayout>
+                <Backdrop open={open} sx={{ zIndex: 100 }} />
 
-            <ControlBlock place={place} refresh={refresh} />
+                <ControlBlock place={place} refresh={refresh} />
 
-            <TablesList top={process.env.REACT_APP_PROJECT_TYPE === 'corp' ? 92 : 72} height={heightItem} data={data} />
+                <TablesList
+                    top={process.env.REACT_APP_PROJECT_TYPE === 'corp' ? 92 : 72}
+                    height={heightItem}
+                    data={data}
+                />
 
-            <ScrollBlock scrollLeft={scrollLeft}>
-                <ScrollList width={halfWidth} count={34}>
-                    <TimesList count={COUNT_HOURS} width={halfWidth} onDoubleClick={handleDoubleClick} />
-                    {data.map((table, index) => (
-                        <TableTimeline
-                            key={index}
-                            currentTime={currentTime}
-                            heightItem={heightItem}
-                            width={halfWidth}
-                            table={table}
-                            timeLines={tl}
-                            count={COUNT_HOURS}
-                            tableIndex={tableIndex}
-                            guests={2}
-                        />
-                    ))}
-                </ScrollList>
+                <ScrollBlock scrollLeft={scrollLeft}>
+                    <ScrollList width={halfWidth} count={34}>
+                        <TimesList count={COUNT_HOURS} width={halfWidth} onDoubleClick={handleDoubleClick} />
+                        {data.map((table, index) => (
+                            <TableTimeline
+                                key={index}
+                                currentTime={currentTime}
+                                heightItem={heightItem}
+                                width={halfWidth}
+                                table={table}
+                                timeLines={tl}
+                                count={COUNT_HOURS}
+                                tableIndex={tableIndex}
+                                guests={2}
+                            />
+                        ))}
+                    </ScrollList>
 
-                <CurrentTime width={halfWidth} changeScroll={setScrollLeft} />
-                <SpeedDial
-                    ariaLabel="Дополнительные функции"
-                    sx={{
-                        position: 'fixed',
-                        bottom: 16,
-                        right: 16,
-                        ...(isRound
-                            ? {
-                                  '& .MuiSpeedDial-actions': {
-                                      maxHeight: 'calc(100dvh - 90px)',
-                                      overflowY: 'auto',
-                                      scrollbarWidth: 'none',
-                                  },
-                              }
-                            : {}),
-                    }}
-                    icon={<SpeedDialIcon />}
-                    onClose={handleClose}
-                    onOpen={handleOpen}
-                    open={open}
-                    FabProps={{
-                        color: 'success',
-                    }}
-                >
-                    {actions.map((action) => (
-                        <SpeedDialAction
-                            key={action.name}
-                            icon={action.icon}
-                            slotProps={{
-                                tooltip: {
-                                    open: true,
-                                    title: action.name,
-                                },
-                            }}
-                            onClick={action.onClick}
-                        />
-                    ))}
-                </SpeedDial>
-            </ScrollBlock>
+                    <CurrentTime width={halfWidth} changeScroll={setScrollLeft} />
+                    <SpeedDial
+                        ariaLabel="Дополнительные функции"
+                        sx={{
+                            position: 'fixed',
+                            bottom: 16,
+                            right: 16,
+                            ...(isRound
+                                ? {
+                                      '& .MuiSpeedDial-actions': {
+                                          maxHeight: 'calc(100dvh - 90px)',
+                                          overflowY: 'auto',
+                                          scrollbarWidth: 'none',
+                                      },
+                                  }
+                                : {}),
+                        }}
+                        icon={<SpeedDialIcon />}
+                        onClose={handleClose}
+                        onOpen={handleOpen}
+                        open={open}
+                        FabProps={{
+                            color: 'success',
+                        }}
+                    >
+                        {actions.map((action) => (
+                            <SpeedDialAction
+                                key={action.name}
+                                icon={action.icon}
+                                slotProps={{
+                                    tooltip: {
+                                        open: true,
+                                        title: action.name,
+                                    },
+                                }}
+                                onClick={action.onClick}
+                            />
+                        ))}
+                    </SpeedDial>
+                </ScrollBlock>
 
-            <FreeTableModal
-                heightItem={heightItem}
-                scrollLeft={scrollLeft}
-                halfWidth={halfWidth}
-                currentTime={currentTime}
-                timeLines={tl}
-                setScrollLeft={setScrollLeft}
-                handleDoubleClick={handleDoubleClick}
-            />
-            <DayModal />
-            <FindModal />
-            <ListModalForm />
-            <ReservationModal currentTime={currentTime} />
-            <ResetModal />
-        </ListLayout>
+                <FreeTableModal
+                    heightItem={heightItem}
+                    scrollLeft={scrollLeft}
+                    halfWidth={halfWidth}
+                    currentTime={currentTime}
+                    timeLines={tl}
+                    setScrollLeft={setScrollLeft}
+                    handleDoubleClick={handleDoubleClick}
+                />
+                <DayModal />
+                <FindModal />
+                <ListModalForm />
+                <ReservationModal currentTime={currentTime} />
+                <ResetModal />
+            </ListLayout>
+        </PendingRows.Provider>
     )
 }

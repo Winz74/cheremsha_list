@@ -79,3 +79,28 @@ test.each([10, 15])('show %i minutes from the server, require an explicit decisi
     expect(get('footer').textContent).toContain('Аннулировать')
     expect(get('footer').textContent).toContain('Подтвердить')
 })
+
+test('manual callback removes the missed badge and keeps the call in the full list', async () => {
+    const dock = document.createElement('div')
+    document.body.append(dock)
+    const row = { id: 'mock', direction: 'in', pending: true, phone: '70000000000', time: 1798506000 }
+    const api = jest.fn(async (_, config) => {
+        if (config.method === 'GET') return { queue: [] }
+        if (config.data.action === 'calledBack') {
+            expect(config.data.id).toBe(row.id)
+            return { calls: [{ ...row, pending: false, calledBackAt: 1798506200 }], ts: Date.now() / 1000 }
+        }
+        return { calls: [row], ts: Date.now() / 1000 }
+    })
+    stop = mountRoundCalls(dock, api, jest.fn())
+    const get = (selector) => dock.firstChild.shadowRoot.querySelector(selector)
+    await tick()
+    get('#toggle').click()
+    get('#miss').click()
+    get('#tele button').click()
+    await tick()
+    expect(get('#miss').textContent).toBe('Пропущенные')
+    expect(get('#tele button')).toBeNull()
+    get('#all').click()
+    expect(get('#tele').textContent).toContain('Перезвонили ·')
+})
